@@ -1,0 +1,220 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Pharmacy Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#eef2f7;
+        }
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            position:fixed;
+            background:#0d6efd;
+            color:white;
+            padding:20px;
+        }
+
+        .sidebar h3{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .sidebar a{
+            color:white;
+            text-decoration:none;
+            display:block;
+            padding:10px;
+            margin-bottom:10px;
+            border-radius:8px;
+        }
+
+        .sidebar a:hover{
+            background:rgba(255,255,255,.2);
+        }
+
+        .content{
+            margin-left:270px;
+            padding:30px;
+        }
+
+        .card-box{
+            border:none;
+            border-radius:15px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .qr-image{
+            width:90px;
+            height:90px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            padding:5px;
+            background:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h3>💊 Pharmacy</h3>
+
+    <a href="/pharmacy">Dashboard</a>
+
+    <a href="/add_medicine">Add Medicine</a>
+
+    <a href="/blockchain_records">Blockchain Records</a>
+
+    <a href="/">Logout</a>
+
+</div>
+
+<div class="content">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h2>Pharmacy Dashboard</h2>
+
+        <a href="/add_medicine" class="btn btn-primary">
+            + Add Medicine
+        </a>
+
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card card-box">
+
+                <div class="card-body">
+
+                    <h6>Total Medicines</h6>
+
+                    <h2>{{ medicines|length }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card card-box">
+
+        <div class="card-body">
+
+            <h4 class="mb-3">
+                Medicine List
+            </h4>
+
+            <table class="table table-bordered table-hover align-middle text-center">
+
+                <thead class="table-primary">
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Batch</th>
+                        <th>Manufacturer</th>
+                        <th>Dosage</th>
+                        <th>Stock</th>
+                        <th>Expiry</th>
+                        <th>QR Code</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for m in medicines %}
+
+                    <tr>
+
+                        <td>{{ m[0] }}</td>
+                        <td>{{ m[1] }}</td>
+                        <td>{{ m[2] }}</td>
+                        <td>{{ m[3] }}</td>
+                        <td>{{ m[4] }}</td>
+                        <td>{{ m[5] }}</td>
+                        <td>{{ m[6] }}</td>
+
+                        <td>
+
+                            <img
+                                src="{{ url_for('static', filename='qrcodes/' + m[2] + '.png') }}"
+                                class="qr-image"
+                                onerror="this.style.display='none';document.getElementById('qr{{m[0]}}').style.display='block';">
+
+                            <div id="qr{{m[0]}}" style="display:none;color:red;font-size:13px;">
+                                QR Belum Dibuat
+                            </div>
+
+                            <br>
+
+                            <a
+                                href="{{ url_for('static', filename='qrcodes/' + m[2] + '.png') }}"
+                                class="btn btn-success btn-sm mt-2"
+                                download>
+
+                                Download
+
+                            </a>
+
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="/edit_medicine/{{ m[0] }}"
+                                class="btn btn-warning btn-sm">
+
+                                Edit
+
+                            </a>
+
+                            <br><br>
+
+                            <a
+                                href="/delete_medicine/{{ m[0] }}"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Yakin ingin menghapus obat ini?')">
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

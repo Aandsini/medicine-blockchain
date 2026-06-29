@@ -1,0 +1,45 @@
+<h1>Medicine Details</h1>
+
+<p>
+Name :
+{{ medicine[1] }}
+</p>
+
+<p>
+Batch :
+{{ medicine[2] }}
+</p>
+
+<p>
+Manufacturer :
+{{ medicine[3] }}
+</p>
+
+<p>
+Dose :
+{{ medicine[4] }}
+</p>
+
+<p>
+Stock :
+{{ medicine[5] }}
+</p>
+
+<p>
+Expiry :
+{{ medicine[6] }}
+</p>
+
+{% if status == "VALID" %}
+
+<h3 style="color:green;">
+✅ VALID
+</h3>
+
+{% else %}
+
+<h3 style="color:red;">
+❌ EXPIRED
+</h3>
+
+{% endif %}
